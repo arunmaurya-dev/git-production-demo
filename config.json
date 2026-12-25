@@ -1,0 +1,24 @@
+{
+  "_note": "Prices are USD per 1M tokens, collected 2026-12-25 from secondary sources. Confirm at https://ai.google.dev/gemini-api/docs/pricing. A model with no price here is refused, because its spend could not be capped.",
+  "usd_inr": 95,
+  "llm_daily_cap_inr": 50,
+  "max_turns": 15,
+  "max_run_tokens": 60000,
+  "max_output_tokens": 4096,
+  "tiers": {
+    "cheap": ["gemini-2.5-flash-lite", "gemini-3.5-flash-lite"],
+    "smart": ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
+  },
+  "search_model": "gemini-2.5-flash-lite",
+  "search_fee_usd": 0.035,
+  "search_cache_hours": 72,
+  "image_model": "gemini-2.5-flash-image",
+  "image_fee_usd": 0.04,
+  "models": {
+    "gemini-2.5-flash-lite": {"input": 0.10, "output": 0.40, "thinking": {"thinkingBudget": 0}},
+    "gemini-3.5-flash-lite": {"input": 0.30, "output": 2.50, "thinking": {"thinkingLevel": "low"}},
+    "gemini-3.8-flash": {"input": 1.50, "output": 7.50, "thinking": {"thinkingLevel": "low"}},
+    "gemini-2.5-flash-image": {"input": 0.30, "output": 2.50}
+  },
+  "meta_api_version": "v26.0"
+}

@@ -1,0 +1,45 @@
+{
+  "is_sample": true,
+  "shop": {
+    "name": "Sample Footwear Co",
+    "url": "https://shop.example.com",
+    "voice": "Warm, plain, confident. Simple Indian English, light Hinglish is fine. No hype.",
+    "facts": ["Cash on delivery available", "Family footwear business"],
+    "gst_rate": 0.05,
+    "payment_fee_rate": 0.02,
+    "rto_rate": 0.20,
+    "target_margin_rate": 0.10
+  },
+  "limits": {
+    "daily_ad_cap": 500,
+    "min_daily_budget": 100,
+    "max_raise_rate": 0.20,
+    "cooldown_hours": 72,
+    "metrics_max_age_hours": 48,
+    "approval_expiry_hours": 72
+  },
+  "products": [
+    {
+      "sku": "CH01",
+      "name": "Handmade Kolhapuri Chappal",
+      "path": "/products/ch01",
+      "price": 1499,
+      "product_cost": 450,
+      "packing": 30,
+      "shipping": 80,
+      "return_shipping": 110,
+      "facts": ["Genuine leather upper", "Handmade", "Sizes 6 to 11"]
+    },
+    {
+      "sku": "SN01",
+      "name": "Everyday Canvas Sneaker",
+      "path": "/products/sn01",
+      "price": 999,
+      "product_cost": 380,
+      "packing": 30,
+      "shipping": 80,
+      "return_shipping": 110,
+      "facts": ["Canvas upper", "Rubber sole", "Sizes 6 to 10"]
+    }
+  ]
+}

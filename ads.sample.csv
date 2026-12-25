@@ -1,0 +1,4 @@
+campaign,sku,daily_budget,spend,orders,meta_campaign_id,meta_adset_id
+CH01 winner,CH01,120,2100,6,,
+CH01 no orders,CH01,100,1300,0,,
+SN01 losing,SN01,150,1900,6,,
