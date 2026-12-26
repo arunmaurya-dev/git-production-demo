@@ -62,15 +62,15 @@ ROLES = {
 def _tool(name, description, required=(), **properties):
     tool = {"name": name, "description": description}
     if properties:  # Gemini rejects an object with no properties
-        tool["parameters"] = {"type": "object", "properties": properties, "required": list(required)}
+        tool["parameters"] = {"type": "OBJECT", "properties": properties, "required": list(required)}
     return tool
 
 
-S, N, I = {"type": "string"}, {"type": "number"}, {"type": "integer"}
-SKU = {"type": "string", "description": "Product code, such as CH01"}
+S, N, I = {"type": "STRING"}, {"type": "NUMBER"}, {"type": "INTEGER"}
+SKU = {"type": "STRING", "description": "Product code, such as CH01"}
 TOOLS = {t["name"]: t for t in [
     _tool("delegate", "Give a job to one specialist and get its report.", ("specialist", "job"),
-          specialist={"type": "string", "enum": [r for r in ROLES if r != "manager"]}, job=S),
+          specialist={"type": "STRING", "enum": [r for r in ROLES if r != "manager"]}, job=S),
     _tool("unit_economics", "What one order of a product earns and the most it may cost in ads.", ("sku",), sku=SKU),
     _tool("product_facts", "The only facts and the exact price that may be used in text.", ("sku",), sku=SKU),
     _tool("review_ads", "Every running campaign with its results and the rule-based decision."),
@@ -78,7 +78,7 @@ TOOLS = {t["name"]: t for t in [
           "primary_text (image_path if you have one). create_post needs channel (facebook or instagram) and text; "
           "instagram also needs image_url. set_budget needs campaign_id and daily_budget. "
           "pause_campaign needs campaign_id.", ("type",),
-          type={"type": "string", "enum": ["create_ad", "create_post", "set_budget", "pause_campaign"]},
+          type={"type": "STRING", "enum": ["create_ad", "create_post", "set_budget", "pause_campaign"]},
           sku=SKU, daily_budget=N, headline=S, primary_text=S, image_path=S, channel=S, text=S, image_url=S,
           campaign_id=I),
     _tool("save_draft", "Save a plan, message or note for the owner to read.", ("title", "body"), title=S, body=S),
@@ -86,7 +86,7 @@ TOOLS = {t["name"]: t for t in [
     _tool("product_photo", "Put a real product photo from images/ on a new background. Returns the new image_path.",
           ("image_path", "background"), image_path=S, background=S),
 ]}
-TYPES = {"string": str, "number": (int, float), "integer": int}
+TYPES = {"STRING": str, "NUMBER": (int, float), "INTEGER": int}
 
 
 class Run:
@@ -153,10 +153,10 @@ class Agents:
             kind = spec["properties"].get(key)
             if not kind:
                 return {"error": f"Unknown argument {key}."}
-            if kind["type"] == "integer" and isinstance(value, float) and value.is_integer():
+            if kind["type"] == "INTEGER" and isinstance(value, float) and value.is_integer():
                 value = args[key] = int(value)
             if isinstance(value, bool) or not isinstance(value, TYPES[kind["type"]]):
-                return {"error": f"{key} must be a {kind['type']}."}
+                return {"error": f"{key} must be a {kind["type"].lower()}."}
         try:
             return getattr(self, "_" + name)(role, args, run)
         except (Blocked, AIUnavailable) as e:
@@ -220,7 +220,7 @@ class Agents:
         self._precheck(base)
         contents = [{"role": "user", "parts": [{"text":
             f"Write one Meta ad.\nFacts: {json.dumps(facts, ensure_ascii=False)}" + self.lessons("ads")}]}]
-        schema = {"type": "object", "properties": {"headline": S, "primary_text": S},
+        schema = {"type": "OBJECT", "properties": {"headline": S, "primary_text": S},
                   "required": ["headline", "primary_text"]}
         prompt = SHARED + ("You write Meta ads. Give one clear reason to buy. Headline up to 40 characters, "
                            "primary_text up to 300. Return JSON with headline and primary_text only.")

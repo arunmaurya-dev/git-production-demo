@@ -469,3 +469,15 @@ def test_instagram_waits_for_the_image_and_checks_its_host(live):
     n = live.propose("create_post", post | {"image_url": "https://shop.example.com/x.jpg"}, "social")
     a = live.approve(n, "me")  # the pretend server never says FINISHED
     assert a["status"] == "failed" and "media_publish" not in live.server.made
+
+
+def test_requests_match_googles_schema():
+    """Checked against the v1beta discovery document, revision 20261223."""
+    kinds = {"OBJECT", "STRING", "NUMBER", "INTEGER"}
+    for tool in TOOLS.values():
+        if "parameters" in tool:
+            assert tool["parameters"]["type"] == "OBJECT" and tool["parameters"]["properties"]
+            assert {p["type"] for p in tool["parameters"]["properties"].values()} <= kinds
+    models = json.loads((ROOT / "config.json").read_text())["models"].values()
+    assert all(m["thinking"].get("thinkingLevel", "LOW") in ("MINIMAL", "LOW", "MEDIUM", "HIGH", "XHIGH")
+               for m in models if "thinking" in m)

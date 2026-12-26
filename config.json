@@ -16,8 +16,8 @@
   "image_fee_usd": 0.04,
   "models": {
     "gemini-2.5-flash-lite": {"input": 0.10, "output": 0.40, "thinking": {"thinkingBudget": 0}},
-    "gemini-3.5-flash-lite": {"input": 0.30, "output": 2.50, "thinking": {"thinkingLevel": "low"}},
-    "gemini-3.8-flash": {"input": 1.50, "output": 7.50, "thinking": {"thinkingLevel": "low"}},
+    "gemini-3.5-flash-lite": {"input": 0.30, "output": 2.50, "thinking": {"thinkingLevel": "LOW"}},
+    "gemini-3.8-flash": {"input": 1.50, "output": 7.50, "thinking": {"thinkingLevel": "LOW"}},
     "gemini-2.5-flash-image": {"input": 0.30, "output": 2.50}
   },
   "meta_api_version": "v26.0"

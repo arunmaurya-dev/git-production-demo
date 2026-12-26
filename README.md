@@ -84,7 +84,8 @@ Many shops: one `ECOM_HOME` folder each, so data, caps and history never mix.
 
 ## Limits to know
 
-- **Not yet run against the real Gemini or Meta APIs.** Tests use pretend servers. Step 4 is the real test.
+- **No real ad or AI answer has been produced yet.** Tests use pretend servers. Gemini request fields were checked
+  against Google's published v1beta schema; Meta fields were not. Step 4 is the real test.
 - AI prices in `config.json` came from secondary sources on 2026-12-25. Confirm them, and `usd_inr`.
 - `gemini-2.5-flash-image` is reported to shut down on 2027-03-15. Change `image_model` before then.
 - Phrase checks catch known false claims, not new ones. Read everything before approving.

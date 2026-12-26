@@ -109,7 +109,7 @@ class Gemini:
         key = "search:" + " ".join(query.lower().split())
         if hit := self.store.cache_get(key, self.cfg["search_cache_hours"]):
             return json.loads(hit)
-        body = {"contents": [{"role": "user", "parts": [{"text": query}]}], "tools": [{"google_search": {}}],
+        body = {"contents": [{"role": "user", "parts": [{"text": query}]}], "tools": [{"googleSearch": {}}],
                 "generationConfig": {"maxOutputTokens": 1024}}
         try:
             reply = self._call(self.cfg["search_model"], body, run_id, role, self.cfg["search_fee_usd"])
