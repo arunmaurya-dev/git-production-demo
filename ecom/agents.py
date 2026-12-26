@@ -156,7 +156,7 @@ class Agents:
             if kind["type"] == "INTEGER" and isinstance(value, float) and value.is_integer():
                 value = args[key] = int(value)
             if isinstance(value, bool) or not isinstance(value, TYPES[kind["type"]]):
-                return {"error": f"{key} must be a {kind["type"].lower()}."}
+                return {"error": f"{key} must be a {kind['type'].lower()}."}
         try:
             return getattr(self, "_" + name)(role, args, run)
         except (Blocked, AIUnavailable) as e:
@@ -220,7 +220,8 @@ class Agents:
         self._precheck(base)
         contents = [{"role": "user", "parts": [{"text":
             f"Write one Meta ad.\nFacts: {json.dumps(facts, ensure_ascii=False)}" + self.lessons("ads")}]}]
-        schema = {"type": "OBJECT", "properties": {"headline": S, "primary_text": S},
+        text = {"type": "string"}  # standard JSON Schema here, so lower case
+        schema = {"type": "object", "properties": {"headline": text, "primary_text": text},
                   "required": ["headline", "primary_text"]}
         prompt = SHARED + ("You write Meta ads. Give one clear reason to buy. Headline up to 40 characters, "
                            "primary_text up to 300. Return JSON with headline and primary_text only.")

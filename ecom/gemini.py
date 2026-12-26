@@ -87,7 +87,7 @@ class Gemini:
             if tools:
                 body["tools"] = [{"functionDeclarations": tools}]
             if schema:
-                body["generationConfig"] |= {"responseMimeType": "application/json", "responseSchema": schema}
+                body["generationConfig"] |= {"responseMimeType": "application/json", "responseJsonSchema": schema}
             for _ in range(2):  # an empty answer gets one more try
                 try:
                     reply = self._call(model, body, run_id, role)
